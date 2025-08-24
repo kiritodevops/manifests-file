@@ -4,6 +4,6 @@ metadata:
   name: backend-configmap
   namespace: three-tier-application
 data:
-  DB_HOST: "mysql.mysq.svc.cluster.local"
+  DB_HOST: "mysql.mysql.svc.cluster.local"
   DB_PORT: "3306"
   DB_NAME: "mydatabase"
