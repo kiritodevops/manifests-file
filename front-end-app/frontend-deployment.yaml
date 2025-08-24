@@ -16,7 +16,7 @@ spec:
       - name: ghcr-secret
       containers:
       - name: frontend
-        image: docker pull ghcr.io/kiritodevops/front-end:v0.0.0
+        image: ghcr.io/kiritodevops/front-end:v0.0.0
         ports:
         - containerPort: 80
 ---
