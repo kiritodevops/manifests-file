@@ -3,6 +3,6 @@ kind: ConfigMap
 metadata:
   name: backend-configmap
 data:
-  DB_HOST: "db"
+  DB_HOST: "mysql.mysq;.svc.cluster.local"
   DB_PORT: "3306"
   DB_NAME: "mydatabase"
