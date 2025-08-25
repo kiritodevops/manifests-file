@@ -19,5 +19,8 @@ spec:
           image: ghcr.io/kiritodevops/front-end:0.0.0
           ports:
             - containerPort: 80
+          envFrom:
+            - configMapRef:
+                name: front-end-configmap
       imagePullSecrets:
         - name: ghcr-secret
