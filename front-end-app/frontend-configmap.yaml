@@ -1,6 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: frontend-configmap
-data:
-  VITE_API_URL: http://localhost:9000

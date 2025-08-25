@@ -1,0 +1,28 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: front-end-application
+  namespace: argocd
+  annotations:
+    argocd-image-updater.argoproj.io/image-list: alyas=ghcr.io/kiritodevops/front-end:x.x.x
+    argocd-image-updater.argoproj.io/write-back-method: git
+spec:
+  project: three-tier-application
+  source:
+    repoURL: git@github.com:kiritodevops/manifests-file.git
+    path: front-end-app
+    targetRevision: HEAD
+    kustomize: {}  # <-- tells Argo CD this is a Kustomize app
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: three-tier-application
+  syncPolicy:
+    automated:
+      allowEmpty: false
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - Validate=true
+      - CreateNamespace=false
+      - PrunePropagationPolicy=foreground
+      - PruneLast=true

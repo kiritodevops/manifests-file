@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: front-end
+  labels:
+    app: front-end
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: front-end
+  template:
+    metadata:
+      labels:
+        app: front-end
+    spec:
+      containers:
+        - name: alyas        # <-- must match kustomization.yaml images name
+          image: ghcr.io/kiritodevops/front-end:0.0.0
+          ports:
+            - containerPort: 80
+      imagePullSecrets:
+        - name: ghcr-secret

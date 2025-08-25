@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - deployment.yaml
+  - service.yaml
+  - configmap.yaml
+images:
+  - name: alyas                 # <-- matches container name in deployment.yaml
+    newName: ghcr.io/kiritodevops/front-end
+    newTag: x.x.x               # starting tag, Image Updater will overwrite
