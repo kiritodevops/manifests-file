@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: back-end
+  labels:
+    app: back-end
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: back-end
+  template:
+    metadata:
+      labels:
+        app: back-end
+    spec:
+      containers:
+        - name: alyas        # <-- must match kustomization.yaml images name
+          image: ghcr.io/kiritodevops/back-end:x.x.x
+          ports:
+            - containerPort: 8000
