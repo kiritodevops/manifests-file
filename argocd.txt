@@ -1,0 +1,14 @@
+data:
+  log.level: debug
+  registries.conf: |
+    registries:
+    - name: GitHub Container Registry
+      prefix: ghcr.io
+      api_url: https://ghcr.io
+      ping: no
+      insecure: true
+      credentials: secret:argocd/ghcrsecret#creds
+
+
+kubectl create secret generic ghcrsecret -n argocd \
+  --from-literal=creds=kmcwebdev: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
