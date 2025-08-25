@@ -19,3 +19,5 @@ spec:
           image: ghcr.io/kiritodevops/back-end:0.0.0
           ports:
             - containerPort: 8000
+      imagePullSecrets:
+        - name: ghcr-secret   # <-- reference to the secret you created
