@@ -1,0 +1,3 @@
+kustomize:
+  images:
+  - ghcr.io/kiritodevops/back-end:v0.0.5
