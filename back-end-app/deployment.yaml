@@ -15,9 +15,14 @@ spec:
         app: back-end
     spec:
       containers:
-        - name: alyas        # <-- must match kustomization.yaml images name
+        - name: alyas
           image: ghcr.io/kiritodevops/back-end:0.0.0
           ports:
             - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: backend-configmap      # <-- ConfigMap reference
+            - secretRef:
+                name: backend-secret     # <-- Secret reference
       imagePullSecrets:
-        - name: ghcr-secret   # <-- reference to the secret you created
+        - name: ghcr-secret
