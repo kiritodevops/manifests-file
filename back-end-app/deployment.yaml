@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
         - name: alyas        # <-- must match kustomization.yaml images name
-          image: ghcr.io/kiritodevops/back-end:x.x.x
+          image: ghcr.io/kiritodevops/back-end:0.0.0
           ports:
             - containerPort: 8000
